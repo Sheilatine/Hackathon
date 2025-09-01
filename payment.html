@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Daktari Payment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Upgrade to Verified Answer ✅</h2>
+    <p>Pay a small fee to have your answer verified by a doctor.</p>
+
+    <!-- IntaSend Checkout Button -->
+    <button id="payBtn">Pay with IntaSend</button>
+
+    <script src="https://unpkg.com/intasend-inlinejs-sdk@3.0.0/build/intasend-inline.js"></script>
+    <script>
+      const payBtn = document.getElementById("payBtn");
+      payBtn.addEventListener("click", function() {
+        const intasend = new window.IntaSend({
+          publicAPIKey: "YOUR_INTASEND_PUBLIC_KEY",  // replace with your key
+          live: false
+        });
+
+        intasend
+          .checkout({
+            amount: 100,    // example amount
+            currency: "KES"
+          })
+          .then(resp => {
+            console.log("Payment success", resp);
+            alert("Payment successful!");
+          })
+          .catch(err => {
+            console.error("Payment failed", err);
+            alert("Payment failed, try again.");
+          });
+      });
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Daktari Result</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Your Question:</h2>
+    <p>{{ question }}</p>
+
+    <h2>My Daktari Says:</h2>
+    <p>{{ answer }}</p>
+
+    <form action="/pay" method="GET">
+      <button type="submit">Get Verified Doctor Answer (Pay with IntaSend)</button>
+    </form>
+
+    <br>
+    <a href="/">Ask Another Question</a>
+  </div>
+</body>
+</html>
